@@ -1,0 +1,51 @@
+---
+import MyLayout from "@/layouts/MyLayout.astro";
+import Section from "@/components/Section.astro";
+
+import type { WpPost } from "@/interfaces";
+
+// getStaticPathsで全投稿IDを取得
+export async function getStaticPaths() {
+  const apiUrl = "https://wp.keijiek.net/wp_core/wp-json/wp/v2/posts/";
+  const res = await fetch(apiUrl);
+  const posts = await res.json();
+
+  return posts.map((post: { id: number }) => ({
+    params: { id: post.id },
+  }));
+}
+
+// 個別投稿データ取得
+const { id } = Astro.params as { id: string | number };
+const apiUrl = "https://wp.keijiek.net/wp_core/wp-json/wp/v2/posts/" + id;
+const res = await fetch(apiUrl);
+const post = await res.json();
+const photoId = post.acf.photo;
+
+let photoUrl = "";
+if (photoId) {
+  const mediaApiUrl = `https://wp.keijiek.net/wp_core/wp-json/wp/v2/media/${photoId}`;
+  const mediaRes = await fetch(mediaApiUrl);
+  const media = await mediaRes.json();
+  // 画像URLを取得（fullサイズの場合）
+  photoUrl = media.source_url;
+}
+---
+
+<MyLayout pageName={post.title.rendered}>
+  <Section title={post.title.rendered} titleLevel={1}>
+    <div set:html={post.content.rendered} />
+    <div>
+      <p>photo id = {photoId}</p>
+      {
+        photoUrl && (
+          <img
+            class="block w-full h-auto object-cover"
+            src={photoUrl}
+            alt={post.title.rendered}
+          />
+        )
+      }
+    </div>
+  </Section>
+</MyLayout>

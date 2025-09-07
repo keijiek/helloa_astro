@@ -1,0 +1,31 @@
+---
+import MyLayout from "@/layouts/MyLayout.astro";
+import Section from "@/components/Section.astro";
+import { WP_API_BASE_PATH } from "@/constants";
+
+const apiUrl =
+  import.meta.env.WP_REST_API_BASE.replace(/\/$/, "") +
+  WP_API_BASE_PATH.replace(/\/$/, "") +
+  "/posts/";
+
+const res = await fetch(apiUrl);
+const posts = await res.json();
+---
+
+<MyLayout pageName="Posts">
+  <Section title="Posts">
+    {
+      posts.length === 0 ? (
+        <p>投稿がありません。</p>
+      ) : (
+        <ul>
+          {posts.map((post: { id: number; title: { rendered: string } }) => (
+            <li>
+              <a href={`/posts/${post.id}`}>{post.title.rendered}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </Section>
+</MyLayout>

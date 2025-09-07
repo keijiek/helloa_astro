@@ -1,0 +1,15 @@
+---
+import MyLayout from "../layouts/MyLayout.astro";
+
+const name = "しんちゃん";
+const now = new Date();
+const timeStr = now.toLocaleTimeString("ja-JP");
+const url = "https://astro.build/";
+---
+
+<MyLayout pageName="変数の使い方">
+  <h1>変数の使用例</h1>
+  <p>こんにちは、{name}さん！</p>
+  <p>現在の時刻は{timeStr}です。</p>
+  <p>Astroの公式サイトはこちら: <a href={url} target="_blank">{url}</a></p>
+</MyLayout>

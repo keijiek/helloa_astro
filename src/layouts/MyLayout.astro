@@ -1,0 +1,79 @@
+---
+import "../styles/global.css";
+
+// title の値を設定
+const siteName = "keijiek.com";
+const { pageName } = Astro.props;
+const titleValue = `${pageName ? `${pageName} |` : ""} ${siteName}`;
+
+// メニューアイテムの定義
+const menuItems = [
+  {
+    url: "/",
+    label: "HOME",
+  },
+  {
+    url: "/posts",
+    label: "POSTS",
+  },
+  {
+    url: "/variables",
+    label: "VARIABLES",
+  },
+];
+
+const headerFooterCommonStyle =
+  "bg-slate-950 text-white py-2 lg:py-4 px-2 2xl:px-0";
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{titleValue}</title>
+  </head>
+  <body class="">
+    <!-- header -->
+    <header class={headerFooterCommonStyle}>
+      <div class="container mx-auto flex items-center justify-start gap-12">
+        <h1 class="text-2xl font-bold">
+          <a href="/">keijiek.com</a>
+        </h1>
+        <nav class="">
+          <ul class="flex space-x-4">
+            {
+              menuItems.map((item) => (
+                <li>
+                  <a href={item.url}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- main -->
+    <main class="">
+      <div class="container mx-auto py-4 lg:py-8 px-2 2xl:px-0">
+        <div class="prose max-w-none">
+          <slot />
+        </div>
+      </div>
+    </main>
+
+    <!-- footer -->
+    <footer class={headerFooterCommonStyle}>
+      <small class="flex justify-center align-middle">@ 2025 keijiek.com</small>
+    </footer>
+  </body>
+</html>
+
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+</style>

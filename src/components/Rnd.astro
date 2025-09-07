@@ -1,0 +1,16 @@
+---
+export interface Props {
+  class?: string;
+  title: string;
+  titleLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+}
+const number1 = Math.round(Math.random() * 100);
+const { class: className = "", title, titleLevel = 2 } = Astro.props;
+
+const HeadingTag = `h${titleLevel}` as keyof HTMLElementTagNameMap;
+---
+
+<section class="container mx-auto">
+  <HeadingTag>{title}</HeadingTag>
+  <p>Random Number: {number1}</p>
+</section>

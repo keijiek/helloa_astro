@@ -1,0 +1,13 @@
+---
+import type { SectionProps } from "@/interfaces";
+
+export interface Props extends SectionProps {}
+
+const { class: className = "", title, titleLevel = 2 } = Astro.props;
+
+const HeadingTag = `h${titleLevel}` as keyof HTMLElementTagNameMap;
+---
+
+<section class={`${className}`}>
+  <HeadingTag>{title}</HeadingTag>
+</section>
